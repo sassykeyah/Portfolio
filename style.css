@@ -84,7 +84,7 @@ button:focus,
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 2rem 0 2rem;
+    padding: 1.5rem 2rem;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -100,7 +100,7 @@ button:focus,
 .nav {
     display: flex;
     gap: 4rem;
-    padding: 2rem 6rem 0 2rem;
+    padding: 0 6rem 0 2rem;
 }
 
 .nav a {
@@ -123,9 +123,24 @@ button:focus,
 }
 
 .hero h1 {
-    font-size: clamp(8em, 12vw, 20em);
+    font-size: clamp(5em, 7.5vw, 13em);
     font-weight: bold;
     color: var(--secondary-color);
+    line-height: 1;
+}
+
+.hero-services {
+    font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin: 0.5rem 0 0;
+    padding-bottom: 1rem;
+    letter-spacing: 0.04em;
+}
+
+.hero-services span {
+    display: inline;
+    white-space: nowrap;
 }
 
 /* ===== INTRO SECTION ===== */
@@ -489,8 +504,8 @@ button:focus,
    cropping. The source image already sits on a sage-green backdrop, so we
    match that as the container background and any pillarboxing on the sides
    reads as the same scene. Tweak --urbeez-green if it doesn't match exactly. */
-.case-study-image[src*="Project5herothumbnail"],
-.project-card__image[src*="Project5herothumbnail"] {
+.case-study-image[src*="urbeez-hero"],
+.project-card__image[src*="urbeez-hero"] {
     object-fit: contain;
     object-position: center;
     background: #929c74;
@@ -781,6 +796,7 @@ button:focus,
         align-items: center;
     }
     .case-study-gallery--three { grid-template-columns: repeat(3, 1fr); }
+    .case-study-gallery--four  { grid-template-columns: repeat(2, 1fr); }
 
     /* Lock both tiles to the same shape and crop to fill — anchored left,
        so the homepage screenshot loses its right edge rather than its
@@ -790,6 +806,30 @@ button:focus,
         object-fit: cover;
         object-position: left center;
     }
+}
+
+@media (min-width: 1024px) {
+    .case-study-gallery--four  { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Override for galleries where subjects are centred rather than left-anchored. */
+.case-study-gallery--two.case-study-gallery--center-crop img {
+    object-position: center;
+}
+
+/* Natural-height gallery — resets the 16:10 crop from --two so images display
+   at their native aspect ratio. Use for square/portrait content such as social
+   media posts and product shots where cropping would lose the subject. */
+.case-study-gallery--natural img {
+    aspect-ratio: auto;
+    object-fit: initial;
+    object-position: initial;
+}
+
+/* Portrait pair — constrains a case-study-pair to a sensible width for portrait
+   documents (posters, A4 sheets) so they don't stretch to full content width. */
+.case-study-pair--portrait {
+    max-width: 720px;
 }
 
 /* Tall variant for mockup tiles. Each image lives inside a fixed-height crop
@@ -1333,19 +1373,18 @@ button:focus,
 @media screen and (max-width: 1444px) {
     /* Header */
     .header {
-        
-        padding: 1.5rem 1.5rem 0 1.5rem;
+        padding: 1.5rem;
         background: var(--light-color);
         border-bottom: 1px solid rgba(26, 26, 25, 0.1);
     }
-    
+
     .name {
         font-size: 5vh;
     }
-    
+
     .nav {
         gap: 2rem;
-        padding: 1.5rem 3rem 0 1.5rem;
+        padding: 0 3rem 0 1.5rem;
     }
     
     .nav a {
@@ -1359,7 +1398,7 @@ button:focus,
         padding-bottom: 3rem;
     }
     .hero h1 {
-        font-size: clamp(12em, 10vw, 15em);
+        font-size: clamp(7em, 7vw, 10em);
     }
 
     /* Intro */
@@ -1434,7 +1473,7 @@ button:focus,
     }
 
     .hero h1 {
-        font-size: 8em;
+        font-size: 5em;
         line-height: 0.9;
     }
 
@@ -1515,7 +1554,7 @@ button:focus,
     }
 
     .hero h1 {
-        font-size: clamp(4em, 10vw, 4.5em);
+        font-size: clamp(3em, 9vw, 3.5em);
         line-height: 0.8;
         word-break: break-word;
         hyphens: none;
