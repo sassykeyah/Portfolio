@@ -832,6 +832,61 @@ button:focus,
     max-width: 720px;
 }
 
+/* Colour-palette swatch strip — four equal portrait tiles in a row, like paint chips.
+   Images crop to 2:3 so all tiles are the same size and the colours read as a
+   deliberate reference rather than a loose photo grid. */
+.case-study-palette {
+    max-width: 1800px;
+    width: 90%;
+    margin: 2em auto 3em;
+    padding: 0 clamp(1rem, 4vw, 4em);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.case-study-palette figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--box-shadow-medium);
+    transition: transform var(--transition-standard), box-shadow var(--transition-standard);
+}
+
+.case-study-palette figure:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--box-shadow-heavy);
+}
+
+.case-study-palette img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* 2×2 contain variant — for illustration pairs where each row shows related images.
+   Two columns so the thorny devil pair sits above the bilby pair.
+   object-fit: contain shows each animal at full size within a consistent box. */
+.case-study-palette--contain {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1200px;
+}
+
+.case-study-palette--contain img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .case-study-palette {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+
 /* Tall variant for mockup tiles. Each image lives inside a fixed-height crop
    frame: the image renders at 100% width with its natural aspect ratio, the
    top of the image sits flush with the top of the frame, and anything below

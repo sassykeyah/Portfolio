@@ -24,10 +24,10 @@ const PROJECTS = [
   {
     id: "bmw-car-wrap",
     type: "graphic",
-    title: "Red Earth, Blue Skies — BMW Car Wrap",
+    title: "Red Dirt, Blue Skies — BMW Car Wrap",
     summary: "An illustrated typography car wrap capturing the flora and fauna of the Australian desert, shortlisted in the BMW & University of Canberra competition.",
     thumbnail: "assets/wrap-1.webp",
-    thumbnailAlt: "Red Earth Blue Skies artwork showing a BMW wrapped in blue sky and red dirt, illustrated with a bilby and a thorny devil",
+    thumbnailAlt: "Side view of a BMW wrapped in blue sky and red dirt artwork, with a bilby and a thorny devil, parked on illustrated red dirt",
     year: "2024",
     featured: true,
     href: "project6.html"
