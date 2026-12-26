@@ -33,6 +33,17 @@ const PROJECTS = [
     href: "project6.html"
   },
   {
+    id: "gambado-kinetic-type",
+    type: "graphic",
+    title: "Gambado Sans — Kinetic Typography",
+    summary: "A 30-second kinetic typography video that shows off a playful font by making its words act out what they say.",
+    thumbnail: "assets/gambado-thumb.webp",
+    thumbnailAlt: "The words \"From the norm\" in large, tilted green, orange and red letters on a pale blue background",
+    year: "2025",
+    featured: true,
+    href: "project9.html"
+  },
+  {
     id: "tactile-maps",
     type: "graphic",
     title: "House of Representatives & Senate — Tactile Maps",
